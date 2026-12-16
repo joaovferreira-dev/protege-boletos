@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14243a">
+
+    <!-- O parâmetro de versão força o navegador a carregar o CSS atualizado. -->
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=20261127-4">
+    <script src="{{ url_for('static', path='/app.js') }}?v=20261127-4" defer></script>
+
+    <title>ProtegeBoletos | Sua Empresa</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand-logo" href="/" aria-label="Sua Empresa - página inicial">
+                <img
+                    src="{{ url_for('static', path='/logo.jpg') }}"
+                    alt="Sua Empresa"
+                    width="390"
+                    height="96"
+                    style="display:block;width:min(100%, 390px);height:auto;"
+                >
+            </a>
+
+            <div class="header-divider" aria-hidden="true"></div>
+
+            <div class="product-brand">
+                <span class="product-eyebrow">PORTAL CORPORATIVO</span>
+                <h1>ProtegeBoletos</h1>
+                <p>Proteção e disponibilização de boletos com acesso individual.</p>
+            </div>
+
+            <span class="environment-tag">AMBIENTE DE DEMONSTRAÇÃO</span>
+        </div>
+    </header>
+
+    <main class="main-shell">
+        <section class="welcome-panel">
+            <div class="welcome-copy">
+                <span class="section-eyebrow">GESTÃO DE DOCUMENTOS</span>
+                <h2>Painel de Controle</h2>
+                <p>Gerencie a importação, a validação dos dados e a geração de links individuais para disponibilização dos boletos.</p>
+            </div>
+            <div class="welcome-highlight">
+                <span class="highlight-mark" aria-hidden="true">PB</span>
+                <div>
+                    <strong>Controle centralizado</strong>
+                    <span>Fluxo de processamento em um só lugar</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="overview-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ACOMPANHAMENTO</span>
+                    <h2>Visão Geral</h2>
+                    <p>Etapas principais do processamento da planilha.</p>
+                </div>
+                <span class="neutral-badge">Pronto para iniciar</span>
+            </div>
+
+            <div class="cards">
+                <article class="overview-card card-import">
+                    <div class="card-topline">
+                        <span class="card-number">01</span>
+                        <span class="card-symbol" aria-hidden="true">XLS</span>
+                    </div>
+                    <h3>Importação</h3>
+                    <p>Planilhas Excel</p>
+                    <span class="card-status">Aguardando arquivo</span>
+                </article>
+
+                <article class="overview-card card-protection">
+                    <div class="card-topline">
+                        <span class="card-number">02</span>
+                        <span class="card-symbol" aria-hidden="true">PDF</span>
+                    </div>
+                    <h3>Proteção</h3>
+                    <p>Validação e acesso aos boletos</p>
+                    <span class="card-status">Aguardando processamento</span>
+                </article>
+
+                <article class="overview-card card-delivery">
+                    <div class="card-topline">
+                        <span class="card-number">03</span>
+                        <span class="card-symbol" aria-hidden="true">LINK</span>
+                    </div>
+                    <h3>Disponibilização</h3>
+                    <p>Links individuais</p>
+                    <span class="card-status">Aguardando geração</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="import-section">
+            <div class="section-heading import-heading">
+                <div>
+                    <span class="section-eyebrow">ETAPA 01</span>
+                    <h2>Importar planilha</h2>
+                    <p>Selecione a planilha Excel que deseja validar.</p>
+                </div>
+                <span class="file-type-badge">ARQUIVO .XLSX</span>
+            </div>
+
+            <div class="import-content">
+                <div class="upload-intro">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" role="presentation">
+                            <path d="M24 32V8m0 0-9 9m9-9 9 9" />
+                            <path d="M10 29v9a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-9" />
+                        </svg>
+                    </div>
+                    <h3>Carregue a planilha Excel</h3>
+                    <p>Escolha o arquivo para iniciar a conferência dos dados. Após a validação, a geração dos links será liberada quando a planilha estiver apta para processamento.</p>
+                    <span class="upload-note">Formato aceito: .xlsx</span>
+                </div>
+
+                <form
+                    id="form-importacao"
+                    action="/api/planilhas/validar"
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+                    <label for="arquivo">Arquivo Excel (.xlsx)</label>
+                    <input
+                        type="file"
+                        id="arquivo"
+                        name="arquivo"
+                        accept=".xlsx"
+                        required
+                    >
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Validar planilha</button>
+                        <button class="btn btn-secondary" type="button" id="btn-gerar-links" disabled>Gerar links e baixar Excel</button>
+                    </div>
+
+                    <p class="form-hint">Primeiro valide os dados. A opção de geração será habilitada conforme o resultado da validação.</p>
+                    <div class="demo-actions">
+                        <p>Gerar novos links usando a planilha de demonstração do projeto?</p>
+                        <button class="btn btn-demo" type="button" id="btn-gerar-demonstracao">Gerar planilha de demonstração e links</button>
+                        <p class="form-hint">Usa os registros e os links originais de arquivos/demonstracao.xlsx.</p>
+                    </div>
+                </form>
+            </div>
+
+            <div id="resultado-importacao" class="resultado-importacao" aria-live="polite"></div>
+        </section>
+
+        <section class="process-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">COMO FUNCIONA</span>
+                    <h2>Fluxo de Processamento</h2>
+                    <p>Da entrada da planilha até a exportação do arquivo atualizado.</p>
+                </div>
+            </div>
+
+            <ol class="process-steps">
+                <li>Importar a planilha Excel.</li>
+                <li>Validar os dados recebidos.</li>
+                <li>Verificar os documentos e links informados.</li>
+                <li>Gerar os links individuais de acesso.</li>
+                <li>Exportar a planilha atualizada.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>ProtegeBoletos</span>
+        <span>Sua Empresa</span>
+        <span>Protótipo para demonstração</span>
+    </footer>
+</body>
+</html>

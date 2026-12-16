@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f4f4">
+
+    <title>Consulta de boleto | Sua Empresa</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='/acesso_boleto.css') }}?v=4"
+    >
+</head>
+
+<body>
+    <main class="pagina-consulta">
+        <section class="cartao-consulta" aria-labelledby="titulo-consulta">
+            <div class="identificador">
+                <span class="identificador-linha"></span>
+                <span>ÁREA DE CONSULTA</span>
+            </div>
+
+            <h1 id="titulo-consulta">Confirme sua identidade</h1>
+
+            <p class="texto-introdutorio">
+                Para consultar seu boleto, informe os quatro primeiros
+                caracteres do seu CPF/CNPJ.
+            </p>
+
+            {% if mensagem %}
+                <div class="mensagem" role="alert">
+                    {{ mensagem }}
+                </div>
+            {% endif %}
+
+            <form
+                class="formulario-consulta"
+                action="/boleto/{{ token }}/verificar"
+                method="post"
+            >
+                <label for="codigo">
+                    Quatro primeiros caracteres do CPF/CNPJ
+                </label>
+
+                <input
+                    id="codigo"
+                    name="codigo"
+                    type="text"
+                    minlength="4"
+                    maxlength="4"
+                    pattern="[A-Za-z0-9]{4}"
+                    placeholder="Ex.: 5299"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                    autofocus
+                    aria-describedby="ajuda-codigo"
+                >
+
+                <p class="texto-ajuda" id="ajuda-codigo">
+                    Digite somente os quatro primeiros caracteres, sem pontos
+                    ou traços.
+                </p>
+
+                <button type="submit">
+                    <span>Confirmar e consultar boleto</span>
+                    <span class="seta" aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="aviso-privacidade">
+                <span class="icone-privacidade" aria-hidden="true">✓</span>
+                <p>
+                    Seus dados são utilizados exclusivamente para confirmar
+                    sua identidade e liberar a consulta do boleto.
+                </p>
+            </div>
+        </section>
+
+        <footer class="rodape">
+            Sua Empresa
+        </footer>
+    </main>
+
+    <script>
+        const campoCodigo = document.getElementById("codigo");
+
+        campoCodigo.addEventListener("input", () => {
+            campoCodigo.value = campoCodigo.value
+                .replace(/[^a-zA-Z0-9]/g, "")
+                .toUpperCase()
+                .slice(0, 4);
+        });
+    </script>
+</body>
+</html>
