@@ -1,0 +1,302 @@
+/* Página pública de consulta de boleto — identidade logo */
+
+:root {
+    --azul-profundo: #17283f;
+    --azul-texto: #23364d;
+    --cinza-texto: #667085;
+    --vermelho-marca: #c90016;
+    --borda: #e2e5e9;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--azul-texto);
+    /* Base neutra; as camadas abaixo preenchem as laterais sem cortar a arte. */
+    background-color: #e5e5e5;
+}
+
+/* Preenchimento das laterais: usa a mesma arte ampliada e suavemente desfocada. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -22px;
+    z-index: -2;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: blur(18px);
+    opacity: 0.55;
+    transform: scale(1.03);
+    pointer-events: none;
+}
+
+/* Camada principal: mantém a imagem original inteira e sem recortes. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+}
+
+.pagina-consulta {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 24px 22px;
+}
+
+.cartao-consulta {
+    width: min(100%, 570px);
+    padding: 42px 46px 34px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-top: 4px solid var(--vermelho-marca);
+    border-radius: 14px;
+    box-shadow:
+        0 20px 55px rgba(26, 35, 48, 0.14),
+        0 3px 10px rgba(26, 35, 48, 0.06);
+    backdrop-filter: blur(8px);
+}
+
+.identificador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    color: #7b8490;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.identificador-linha {
+    display: inline-block;
+    width: 27px;
+    height: 2px;
+    background: var(--vermelho-marca);
+}
+
+.cartao-consulta h1 {
+    margin: 0 0 12px;
+    color: #17283f;
+    font-size: clamp(25px, 3vw, 31px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.texto-introdutorio {
+    max-width: 440px;
+    margin: 0 0 28px;
+    color: #687384;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.formulario-consulta {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.formulario-consulta label {
+    color: #26364a;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.formulario-consulta input {
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+    border: 1px solid #cbd2dc;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #17283f;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: 5px;
+    text-align: center;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.formulario-consulta input::placeholder {
+    color: #a4acb7;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.formulario-consulta input:focus {
+    border-color: #263f5d;
+    box-shadow: 0 0 0 4px rgba(38, 63, 93, 0.12);
+}
+
+.texto-ajuda {
+    margin: 0 0 8px;
+    color: #7b8490;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.formulario-consulta button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 5px;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--azul-profundo);
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(23, 40, 63, 0.16);
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.formulario-consulta button:hover {
+    background: #263f5d;
+    box-shadow: 0 8px 18px rgba(23, 40, 63, 0.20);
+    transform: translateY(-1px);
+}
+
+.formulario-consulta button:focus-visible {
+    outline: 3px solid rgba(201, 0, 22, 0.35);
+    outline-offset: 3px;
+}
+
+.seta {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.mensagem {
+    margin: 0 0 20px;
+    padding: 13px 15px;
+    border: 1px solid #e7b8bd;
+    border-left: 4px solid var(--vermelho-marca);
+    border-radius: 7px;
+    background: #fff5f5;
+    color: #8b1d2c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.aviso-privacidade {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #eceef1;
+}
+
+.icone-privacidade {
+    flex: 0 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #edf1f5;
+    color: #344b65;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.aviso-privacidade p {
+    margin: 0;
+    color: #7b8490;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.rodape {
+    margin-top: 18px;
+    color: #5e6671;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 640px) {
+    body::before {
+        opacity: 0.62;
+        filter: blur(14px);
+    }
+
+    body::after {
+        background-position: center top;
+        background-size: contain;
+    }
+
+    .pagina-consulta {
+        justify-content: center;
+        padding: 28px 16px 18px;
+    }
+
+    .cartao-consulta {
+        padding: 32px 24px 26px;
+        border-radius: 12px;
+    }
+
+    .cartao-consulta h1 {
+        font-size: 25px;
+    }
+
+    .texto-introdutorio {
+        font-size: 14px;
+        margin-bottom: 23px;
+    }
+
+    .formulario-consulta input {
+        height: 56px;
+    }
+
+    .formulario-consulta button {
+        min-height: 53px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cartao-consulta {
+        padding: 28px 19px 23px;
+    }
+
+    .cartao-consulta h1 {
+        font-size: 23px;
+    }
+}
